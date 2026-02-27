@@ -1,7 +1,30 @@
-let users = [];
-let newId = 1;
+import type { Request, Response } from "express";
 
-export const getAllUsers = (req, res) => {
+interface User {
+  id: number;
+  fullName: string;
+  email: string;
+  password: string;
+}
+
+interface UserParams {
+  id: string;
+}
+
+interface CreateUserBody {
+  fullName: string;
+  email: string;
+  password: string;
+}
+
+interface UpdateUserBody {
+  fullName?: string;
+  email?: string;
+}
+let users: User[] = [];
+let newId: number = 1;
+
+export const getAllUsers = (req: Request, res: Response): void => {
   res.status(200).json({
     success: true,
     message: "Users retrieved!",
@@ -9,16 +32,17 @@ export const getAllUsers = (req, res) => {
   });
 };
 
-export const getUser = (req, res) => {
-  const userId = parseInt(req.params.id);
+export const getUser = (req: Request, res: Response): void => {
+  const userId = Number(req.params.id);
 
   const user = users.find((u) => u.id === userId);
 
   if (!user) {
-    return res.status(404).json({
+    res.status(404).json({
       success: false,
       message: "User not found!",
     });
+    return;
   }
 
   res.status(200).json({
@@ -28,14 +52,15 @@ export const getUser = (req, res) => {
   });
 };
 
-export const createUser = (req, res) => {
+export const createUser = (req: Request, res: Response): void => {
   const { fullName, email, password } = req.body || {}; // 🔥 safe destructuring
 
   if (!fullName || !email || !password) {
-    return res.status(400).json({
+    res.status(400).json({
       success: false,
       message: "All fields are required!",
     });
+    return;
   }
 
   const user = {
@@ -54,15 +79,17 @@ export const createUser = (req, res) => {
   });
 };
 
-export const updateUser = (req, res) => {
-  const userId = parseInt(req.params.id);
+export const updateUser = (req: Request, res: Response): void => {
+  const userId = Number(req.params.id);
   const user = users.find((u) => u.id === userId);
 
   if (!user) {
-    return res.status(404).json({
+    res.status(404).json({
       success: false,
       message: "User not found!",
     });
+
+    return;
   }
 
   const { fullName, email } = req.body || {};
@@ -77,14 +104,16 @@ export const updateUser = (req, res) => {
   });
 };
 
-export const deleteUser = (req, res) => {
-  const userIndex = users.findIndex((u) => u.id === parseInt(req.params.id));
+export const deleteUser = (req: Request, res: Response): void => {
+  const userIndex = users.findIndex((u) => u.id === Number(req.params.id));
 
   if (userIndex === -1) {
-    return res.status(404).json({
+    res.status(404).json({
       success: false,
       message: "User not found!",
     });
+
+    return;
   }
 
   users.splice(userIndex, 1);

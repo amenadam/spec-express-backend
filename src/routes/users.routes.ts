@@ -5,7 +5,7 @@ import {
   getAllUsers,
   getUser,
   updateUser,
-} from "../controllers/users.controller.js";
+} from "../controllers/users.controller.ts";
 
 const userRoute = express.Router();
 
